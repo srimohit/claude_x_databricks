@@ -1,0 +1,23 @@
+# Asset bundle for the load_raw_csvs job. No workspace host is set here, so pass --profile:
+#
+#   databricks bundle validate --profile <PROFILE>
+#
+# If the job already exists in your workspace, bind it before the first deploy.
+# Otherwise the deploy creates a second job with the same name:
+#
+#   databricks bundle deployment bind load_raw_csvs <JOB_ID> --profile <PROFILE>
+#
+#   databricks bundle deploy --profile <PROFILE>
+#   databricks bundle run load_raw_csvs --profile <PROFILE>
+#
+# The scripts write to the claudecatalog catalog, which must already exist.
+
+bundle:
+  name: claude_x_databricks
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    default: true

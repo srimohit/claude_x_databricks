@@ -1,0 +1,35 @@
+resources:
+  jobs:
+    load_raw_csvs:
+      name: load_raw_csvs
+      performance_target: PERFORMANCE_OPTIMIZED
+      max_concurrent_runs: 1
+      queue:
+        enabled: true
+      tags:
+        aidevkit_project: ai-dev-kit
+
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"
+
+      tasks:
+        - task_key: load_csvs
+          environment_key: default
+          spark_python_task:
+            python_file: ../load_raw.py
+
+        - task_key: build_enriched
+          depends_on:
+            - task_key: load_csvs
+          environment_key: default
+          spark_python_task:
+            python_file: ../build_enriched.py
+
+        - task_key: build_curated
+          depends_on:
+            - task_key: build_enriched
+          environment_key: default
+          spark_python_task:
+            python_file: ../build_curated.py
