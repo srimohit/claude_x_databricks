@@ -61,6 +61,6 @@ To change the dashboard, edit `build_dashboard_json.py` and run it to regenerate
 The scripts also run locally through Databricks Connect, using the `DEFAULT` CLI profile. They need Python 3.12:
 
 ```bash
-pip install databricks-connect pandas
+pip install -r requirements.txt
 python load_raw.py
 ```

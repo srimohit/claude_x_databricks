@@ -1,0 +1,6 @@
+{
+  "sources": {
+    "mlflow/skills": {"requested_ref": "main", "resolved_kind": "branch", "resolved_ref": "main", "resolved_sha": "e62d2b88750b9675c092fcc5cde0cfa8e19024d7", "fetched_at": "2026-12-13T10:15:02Z"},
+    "databricks/databricks-agent-skills": {"install_method": "databricks-aitools", "cli_version": "1.31.0", "skills_release": "0.2.69", "fetched_at": "2026-12-13T10:15:02Z"}
+  }
+}

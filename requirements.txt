@@ -1,0 +1,2 @@
+databricks-connect==19.4.0
+pandas==2.3.3
