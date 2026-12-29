@@ -1,8 +1,29 @@
+<img src="assets/banner.svg" alt="Bookings, passengers and airports joined into one dashboard" width="100%">
+
 # Flight bookings pipeline on Databricks
+
+![Databricks](https://img.shields.io/badge/Databricks-FF3621?style=flat-square&logo=databricks&logoColor=white)
+![PySpark](https://img.shields.io/badge/PySpark-E25A1C?style=flat-square&logo=apachespark&logoColor=white)
+![Delta Lake](https://img.shields.io/badge/Delta%20Lake-00ADD4?style=flat-square)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white)
 
 A small pipeline that loads flight booking CSVs into Delta tables, joins them, counts bookings per city and shows the result on a dashboard. It runs on serverless compute, so no cluster is needed.
 
 ## Pipeline
+
+```mermaid
+flowchart LR
+    a[/airports.csv/] --> raw
+    b[/bookings.csv/] --> raw
+    p[/passengers.csv/] --> raw
+    raw["raw<br/>3 Delta tables"] --> e["enriched<br/>bookings_enriched"]
+    e --> c["curated<br/>bookings_per_city"]
+    c --> d["Dashboard"]
+    classDef key fill:#FF6B4A,stroke:#FF6B4A,color:#10182B,font-weight:bold
+    classDef warn stroke:#FF6B4A,stroke-width:2px,stroke-dasharray:5 4
+    class d key
+```
 
 The `load_raw_csvs` job runs three tasks in order:
 
